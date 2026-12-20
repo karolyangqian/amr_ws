@@ -16,13 +16,23 @@ def generate_launch_description():
     default_map = os.path.join(pkg_nav, 'maps', 'lantai1.yaml')
     nav2_params = os.path.join(pkg_nav, 'config', 'nav2_params.yaml')
     default_rviz_cfg = os.path.join(pkg_nav, 'rviz', 'navigation.rviz')
-    route_graph_file = os.path.join(pkg_nav,'config','route_graph_luar.geojson')
+    locked_graph_candidate = os.path.join(pkg_nav, 'config', 'follow_route_locked.geojson')
+    default_route_graph = (
+        locked_graph_candidate if os.path.exists(locked_graph_candidate)
+        else os.path.join(pkg_nav, 'config', 'route_graph_luar.geojson')
+    )
 
     # --- Launch Arguments ---
     map_arg = DeclareLaunchArgument(
         'map',
         default_value=default_map,
         description='Full path to map yaml file to load'
+    )
+
+    graph_arg = DeclareLaunchArgument(
+        'graph',
+        default_value=default_route_graph,
+        description='Full path to initial route graph GeoJSON file'
     )
 
     use_sim_time_arg = DeclareLaunchArgument(
@@ -53,6 +63,7 @@ def generate_launch_description():
     use_sim_time = LaunchConfiguration('use_sim_time')
     show_rviz = LaunchConfiguration('rviz')
     rviz_config_file = LaunchConfiguration('rviz_config')
+    route_graph_file = LaunchConfiguration('graph')
 
     # Nav2 bringup lengkap: map_server + AMCL + navigation stack
     nav2 = IncludeLaunchDescription(
@@ -117,6 +128,7 @@ def generate_launch_description():
     return LaunchDescription([
         # Arguments
         map_arg,
+        graph_arg,
         use_sim_time_arg,
         rviz_arg,
         rviz_cfg_arg,

@@ -15,6 +15,10 @@ RUN apt-get update && apt-get install -y \
     htop \
     vim \
     nano \
+    libgl1-mesa-glx \
+    libgl1-mesa-dri \
+    mesa-utils \
+    x11-xserver-utils \
     ros-humble-rmw-cyclonedds-cpp \
     && rm -rf /var/lib/apt/lists/*
 

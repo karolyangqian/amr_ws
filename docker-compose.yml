@@ -34,3 +34,32 @@ services:
     # Menghubungkan ke port Teensy MCU (symlink /dev/amr_mcu)
     command: serial --dev /dev/amr_mcu -b 115200
     restart: unless-stopped
+
+  # Service 3: Preparation LiDAR test (cek koneksi, koordinat obstacle, visualisasi RViz2)
+  lidartest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: amr_lidartest
+    profiles:
+      - lidartest
+    network_mode: host
+    privileged: true
+    ipc: host
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+      - LIBGL_ALWAYS_SOFTWARE=${LIBGL_ALWAYS_SOFTWARE:-0}
+    volumes:
+      - .:/home/dev/amr_ws
+      - /dev:/dev
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+    working_dir: /home/dev/amr_ws
+    command: >
+      bash -c "if ( [ -f install/setup.sh ] && ! grep -q '/home/dev/amr_ws' install/setup.sh ) || ( ls build/*/CMakeCache.txt >/dev/null 2>&1 && ! grep -q '/home/dev/amr_ws' build/*/CMakeCache.txt ); then rm -rf build install log; fi &&
+      colcon build --symlink-install --packages-up-to lidartest &&
+      source install/setup.bash &&
+      ros2 run lidartest lidartest"

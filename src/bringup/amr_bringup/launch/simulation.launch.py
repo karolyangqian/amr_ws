@@ -64,6 +64,15 @@ def generate_launch_description():
         'map', default_value=os.path.join(pkg_nav, 'maps', 'gz_indoor.yaml'),
         description='Full path to map file')
 
+    locked_graph_candidate = os.path.join(pkg_nav, 'config', 'follow_route_locked.geojson')
+    default_graph = (
+        locked_graph_candidate if os.path.exists(locked_graph_candidate)
+        else os.path.join(pkg_nav, 'config', 'route_graph_luar.geojson')
+    )
+    graph_arg = DeclareLaunchArgument(
+        'graph', default_value=default_graph,
+        description='Full path to initial route graph GeoJSON file')
+
     # ── Gazebo resource path ───────────────────────────────────────────────────
     pkg_desc_parent = os.path.abspath(os.path.join(pkg_desc, '..'))
     set_gz_resource_path = SetEnvironmentVariable(
@@ -155,6 +164,7 @@ def generate_launch_description():
                     'slam': LaunchConfiguration('slam'),
                     'rviz': 'False',
                     'map': LaunchConfiguration('map'),
+                    'graph': LaunchConfiguration('graph'),
                 }.items()),
         ])
 
@@ -185,6 +195,7 @@ def generate_launch_description():
         use_rviz_arg,
         slam_arg,
         map_arg,
+        graph_arg,
         gz_sim,
         bridge,
         robot_state_publisher,

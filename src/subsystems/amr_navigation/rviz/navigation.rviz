@@ -8,9 +8,8 @@ Panels:
         - /Map1
         - /GlobalCostmap1
         - /LocalCostmap1
-        - /Path1
       Splitter Ratio: 0.5
-    Tree Height: 322
+    Tree Height: 371
   - Class: rviz_common/Tool Properties
     Expanded:
       - /2D Goal Pose1
@@ -59,6 +58,20 @@ Visualization Manager:
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /route_graph
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: FollowRouteEnv
+      Namespaces:
+        locked_route_edges: true
+        station_labels: true
+        stations: true
+      Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /follow_route/markers
       Value: true
     - Alpha: 0.800000011920929
       Class: rviz_default_plugins/RobotModel
@@ -502,18 +515,46 @@ Visualization Manager:
     - Alpha: 1
       Buffer Length: 1
       Class: rviz_default_plugins/Path
+      Color: 0; 215; 255
+      Enabled: true
+      Head Diameter: 0.30000001192092896
+      Head Length: 0.20000000298023224
+      Length: 0.30000001192092896
+      Line Style: Billboards
+      Line Width: 0.05999999865889549
+      Name: GlobalGraphPath
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0.05999999865889549
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Radius: 0.029999999329447746
+      Shaft Diameter: 0.10000000149011612
+      Shaft Length: 0.10000000149011612
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /follow_route/global_path
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
       Color: 25; 255; 0
       Enabled: true
       Head Diameter: 0.30000001192092896
       Head Length: 0.20000000298023224
       Length: 0.30000001192092896
-      Line Style: Lines
-      Line Width: 0.029999999329447746
-      Name: Path
+      Line Style: Billboards
+      Line Width: 0.05000000074505806
+      Name: LocalPath (DWB)
       Offset:
         X: 0
         Y: 0
-        Z: 0
+        Z: 0.07999999821186066
       Pose Color: 255; 85; 255
       Pose Style: None
       Radius: 0.029999999329447746
@@ -573,39 +614,39 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 9.99947452545166
+      Distance: 33.6971321105957
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: -0.5801176428794861
-        Y: 0.18686813116073608
-        Z: 0.004683895036578178
+        X: -1.0334938764572144
+        Y: 0.4401578903198242
+        Z: 1.2009527683258057
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 1.100000262260437
+      Pitch: 1.5547963380813599
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 3.1550045013427734
+      Yaw: 3.148198127746582
     Saved: ~
 Window Geometry:
   Displays:
     collapsed: true
-  Height: 900
+  Height: 731
   Hide Left Dock: true
   Hide Right Dock: false
-  QMainWindow State: 000000ff00000000fd0000000100000000000004c100000324fc0200000004fb000000100044006900730070006c0061007900730000000040000001ca000000ce00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007300000002100000005e0000005e00fffffffb0000000a005600690065007700730000000274000000ac000000ac00fffffffb0000000800540069006d006500000003260000003e0000003e00ffffff000005780000032400000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd0000000100000000000004c100000324fc0200000004fb000000100044006900730070006c0061007900730000000040000001ca000000c900fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007300000002100000005e0000005c00fffffffb0000000a005600690065007700730000000274000000ac000000a400fffffffb0000000800540069006d006500000003260000003e0000003900ffffff000004000000028100000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Time:
     collapsed: true
   Tool Properties:
     collapsed: true
   Views:
     collapsed: true
-  Width: 1400
-  X: 1408
-  Y: 115
+  Width: 1024
+  X: 1920
+  Y: 0

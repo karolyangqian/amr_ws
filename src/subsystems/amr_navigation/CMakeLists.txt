@@ -7,17 +7,22 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
 
 install(
   DIRECTORY launch config maps rviz
   DESTINATION share/${PROJECT_NAME}
 )
 
-# Install route editor Python script
+# Install Python package & executable scripts
+ament_python_install_package(${PROJECT_NAME})
+
 install(
   PROGRAMS
     amr_navigation/route_editor.py
     amr_navigation/trigger_route_service.py
+    amr_navigation/follow_route_env.py
+    amr_navigation/graph_generator.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
